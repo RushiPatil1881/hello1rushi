@@ -41,7 +41,7 @@ pipeline {
         stage('Push Image to ECR') {
             steps {
                 sh '''
-                    IMAGE_URI=${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}:${BUILD_NUMBER}
+                    IMAGE_URI=292718261051.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}:${BUILD_NUMBER}
 
                     docker tag hello-world:${BUILD_NUMBER} ${IMAGE_URI}
 
@@ -57,7 +57,7 @@ pipeline {
                     --region ${AWS_REGION} \
                     --name ${EKS_CLUSTER}
 
-                    IMAGE_URI=${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}:${BUILD_NUMBER}
+                    IMAGE_URI=292718261051.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}:${BUILD_NUMBER}
 
                     sed "s|IMAGE_PLACEHOLDER|${IMAGE_URI}|g" k8s/deployment.yaml > deployment-final.yaml
                     kubectl apply -f deployment-final.yaml
